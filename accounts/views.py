@@ -107,35 +107,9 @@ def custom_admin_logout(request):
 def landing_page(request):
     return render(request, "home.html")
 
-import json
-from django.http import JsonResponse
-from django.shortcuts import render
+
 from django.contrib.auth.models import User
 
-""" for debubbing only, remove in production 
-def request_password_reset(request):
-    if request.method == "POST":
-        try:
-            data = json.loads(request.body)
-            email = data.get("email")
-        except:
-            return JsonResponse({"success": False, "error": "Invalid request"})
-
-        user = User.objects.filter(email=email).first()
-        if not user:
-            return JsonResponse({"success": False, "error": "Email not found"})
-
-        code = generate_otp()
-        PasswordResetOTP.objects.create(user=user, code=code)
-
-        print("OTP:", code)
-
-        request.session["reset_email"] = email
-
-        # TEMP: skipping email sending for debugging
-        return JsonResponse({"success": True})
-
-    return render(request, "accounts/request_otp.html") """
 import json
 import threading
 from django.http import JsonResponse
@@ -255,7 +229,7 @@ def set_new_password(request):
 
         return JsonResponse({"success": True})
 
-        return JsonResponse({"success": True})
+        
 from .models import PasswordResetOTP
 from django.contrib.auth import get_user_model
 

@@ -133,7 +133,7 @@ import dj_database_url
 from decouple import config
  #uses sqlite3 database locally and postgres on render.com
 
-if config("DATABASE_URL", default=""):
+"""if config("DATABASE_URL", default=""):
     DATABASES = {
         'default': dj_database_url.config(
             default=config("DATABASE_URL"),
@@ -158,7 +158,6 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-"""
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
@@ -213,9 +212,9 @@ JAZZMIN_SETTINGS = {
 }
 
 
-SECURE_BROWSER_XSS_FILTER = True
+"""SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True  
+CSRF_COOKIE_SECURE = True  """
